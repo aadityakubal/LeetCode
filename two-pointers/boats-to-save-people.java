@@ -3,21 +3,17 @@ class Solution {
         Arrays.sort(people);
         int left = 0;
         int right = people.length - 1;
-        int boats = 0; //initial guess
+        int boats = 0;
+
         while (left <= right) {
             int sum = people[left] + people[right];
-            if (sum == limit) {
-                left++;
-                right--;
-                boats++;
-            }
-            else if (sum < limit) {
+            if (sum <= limit) {
                 left++;
                 right--;
                 boats++;
             }
             else {
-                right--;    
+                right--;
                 boats++;
             }
         }
